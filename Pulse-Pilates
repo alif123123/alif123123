@@ -2193,7 +2193,7 @@
           </div>
           <div class="form-group">
             <label>Email Resmi Studio</label>
-            <input type="email" id="setStudioEmail" class="form-control" placeholder="hello@pulsepilates.id" />
+            <input type="email" id="setStudioEmail" class="form-control" placeholder="pulsepilatesjakarta@gmail.com" />
           </div>
           <div class="form-group">
             <label>PIN Mode Admin</label>
