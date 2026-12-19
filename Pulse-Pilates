@@ -1553,6 +1553,7 @@
             <button class="btn admin-only" onclick="openHolidayModal()">🗓️ Hari Libur</button>
             <button class="btn" onclick="shareDayScheduleWA()">📲 Bagikan WA</button>
             <button class="btn btn-gold" onclick="openTeacherExcelModal()">📊 Jadwal Teacher</button>
+	    <button class="btn admin-only" onclick="openMembersDirectoryModal()">👥 Data Member (<span id="topMemberCountBadge">0</span>)</button>
             <button class="btn admin-only" onclick="openSettingsModal()">⚙️ Pengaturan</button>
             <button class="btn admin-only" onclick="openBackupModal()">💾 Backup</button>
             <button class="btn btn-primary admin-only" onclick="openSessionModal()">+ Tambah Jadwal</button>
@@ -2193,7 +2194,7 @@
           </div>
           <div class="form-group">
             <label>Email Resmi Studio</label>
-            <input type="email" id="setStudioEmail" class="form-control" placeholder="pulsepilatesjakarta@gmail.com" />
+            <input type="email" id="setStudioEmail" class="form-control" placeholder="hello@pulsepilates.id" />
           </div>
           <div class="form-group">
             <label>PIN Mode Admin</label>
@@ -2597,6 +2598,40 @@
   </div>
 
   <div id="toast" class="toast"></div>
+  <!-- ==================== MODAL: DATABASE MEMBER TERDAFTAR ==================== -->
+   <div id="membersDirectoryModal" class="modal-backdrop">
+     <div class="modal-box" style="max-width:860px; width:95%;">
+       <div class="modal-header">
+         <div>
+           <h3>👥 Daftar Member Terdaftar Studio</h3>
+           <div id="membersDirectoryCountLabel" style="font-size:0.78rem; color:var(--muted);">Total 0 member terdaftar.</div>
+         </div>
+         <button type="button" class="close-btn" onclick="closeModal('membersDirectoryModal')">✕</button>
+       </div>
+
+       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+         <span style="font-size:0.8rem; color:var(--sage-dark); font-weight:600;">Setiap pendaftar dari tombol Login / Daftar otomatis muncul di tabel ini:</span>
+         <button type="button" class="btn btn-sm btn-gold" onclick="exportMembersDirectoryCSV()">⬇️ Download Excel (.CSV)</button>
+       </div>
+
+       <div class="list-card" style="max-height:420px; overflow:auto; border:1.5px solid var(--pulse-gold);">
+         <table style="min-width:720px; border-collapse:collapse;">
+           <thead>
+             <tr>
+               <th style="background:#161614; color:var(--pulse-gold-bright); width:46px; text-align:center;">No</th>
+               <th style="background:#161614; color:var(--pulse-gold-bright);">ID Member</th>
+               <th style="background:#161614; color:var(--pulse-gold-bright);">Nama Lengkap</th>
+               <th style="background:#161614; color:var(--pulse-gold-bright);">WhatsApp</th>
+               <th style="background:#161614; color:var(--pulse-gold-bright);">Gmail</th>
+               <th style="background:#161614; color:var(--pulse-gold-bright);">Cabang Pilihan</th>
+               <th style="background:#161614; color:var(--pulse-gold-bright);">Waktu Daftar</th>
+             </tr>
+           </thead>
+           <tbody id="membersDirectoryTableBody"></tbody>
+         </table>
+       </div>
+     </div>
+   </div>
 
   <script>
     // ==================== LOCKED GOOGLE DRIVE LOGOS & TEACHER AVATARS ====================
@@ -5032,15 +5067,15 @@
     }
 
     function openSettingsModal() {
-      if (!state.isAdmin) return;
-      document.getElementById('setStudioName').value = state.settings.studioName;
-      document.getElementById('setStudioSubtitle').value = state.settings.studioSubtitle;
-      document.getElementById('setWaCibubur').value = state.settings.waCibubur;
-      document.getElementById('setWaJakarta').value = state.settings.waJakarta;
-      document.getElementById('setStudioEmail').value = state.settings.studioEmail;
-      document.getElementById('setAdminPin').value = state.settings.adminPin;
-      openModal('settingsModal');
-    }
+    if (!state.isAdmin) return;
+    document.getElementById('setStudioName').value = state.settings.studioName;
+    document.getElementById('setStudioSubtitle').value = state.settings.studioSubtitle;
+    document.getElementById('setWaCibubur').value = state.settings.waCibubur;
+    document.getElementById('setWaJakarta').value = state.settings.waJakarta;
+    document.getElementById('setStudioEmail').value = state.settings.studioEmail;
+    document.getElementById('setAdminPin').value = state.settings.adminPin;
+    openModal('settingsModal');
+  }
 
     function saveSettingsForm(e) {
       e.preventDefault();
@@ -5773,7 +5808,76 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
     }
+    // ==================== TAMPILKAN DAFTAR MEMBER TERDAFTAR ====================
+   window.openMembersDirectoryModal = function() {
+     if (!state.isAdmin) {
+       showToast('🔒 Masuk sebagai Admin terlebih dahulu untuk melihat Data Member.');
+       return;
+     }
+     renderMembersDirectoryTable();
+     openModal('membersDirectoryModal');
+   };
 
+   function renderMembersDirectoryTable() {
+     const tbody = document.getElementById('membersDirectoryTableBody');
+     const countLbl = document.getElementById('membersDirectoryCountLabel');
+     const topBadge = document.getElementById('topMemberCountBadge');
+     const members = state.registeredClients || [];
+
+     if (topBadge) topBadge.textContent = members.length;
+     if (countLbl) {
+       countLbl.textContent = `Total ${members.length} member terdaftar di studio.`;
+     }
+     if (!tbody) return;
+
+     if (!members.length) {
+       tbody.innerHTML = `
+         <tr>
+           <td colspan="7" style="text-align:center; padding:24px; color:var(--muted);">
+             Belum ada member yang mendaftar melalui form registrasi.
+           </td>
+         </tr>
+       `;
+       return;
+     }
+
+     tbody.innerHTML = members.map((m, idx) => `
+       <tr>
+         <td style="text-align:center; font-weight:700;">${idx + 1}</td>
+         <td><span class="month-badge">${m.memberId || ('MBR-' + String(idx + 1).padStart(3, '0'))}</span></td>
+         <td><strong>${m.name}</strong></td>
+         <td><a href="https://wa.me/${normalizePhoneWA(m.phone)}" target="_blank" rel="noopener" style="color:var(--sage-dark); font-weight:700;">${m.phone}</a></td>
+         <td>${m.email}</td>
+         <td>${m.branch || 'Cibubur Pilates'}</td>
+         <td style="font-size:0.76rem; color:var(--muted);">${m.verifiedAt || '-'}</td>
+       </tr>
+     `).join('');
+   }
+
+   window.exportMembersDirectoryCSV = function() {
+     const members = state.registeredClients || [];
+     const headers = ['No', 'ID Member', 'Nama Lengkap', 'Nomor WhatsApp', 'Alamat Gmail', 'Cabang Pilihan', 'Waktu Daftar'];
+     const lines = [
+       headers.join(','),
+       ...members.map((m, i) => [
+         i + 1,
+         `"${m.memberId || ('MBR-' + String(i + 1).padStart(3, '0'))}"`,
+         `"${(m.name || '').replace(/"/g, '""')}"`,
+         `"${(m.phone || '').replace(/"/g, '""')}"`,
+         `"${(m.email || '').replace(/"/g, '""')}"`,
+         `"${(m.branch || 'Cibubur Pilates').replace(/"/g, '""')}"`,
+         `"${(m.verifiedAt || '').replace(/"/g, '""')}"`
+       ].join(','))
+     ];
+     const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+     const url = URL.createObjectURL(blob);
+     const a = document.createElement('a');
+     a.href = url;
+     a.download = 'Database-Member-Pulse-Cibubur-Pilates.csv';
+     a.click();
+     URL.revokeObjectURL(url);
+     showToast('⬇️ File Excel (.CSV) Database Member berhasil diunduh.');
+   };
     window.onload = initApp;
   </script>
 </body>
