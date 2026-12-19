@@ -3534,7 +3534,23 @@
       document.getElementById('otpSimulatedCodeDisplay').textContent = newOtp;
       showToast(`🔄 Kode OTP baru (${newOtp}) telah dikirim ke ${pendingRegistrationData.email}`);
     }
+    const GOOGLE_SHEETS_MEMBER_URL = 'https://script.google.com/macros/s/AKfycbzq0lPD2qTgRGYqT5XkR1Ix1VDoim6NZIVVv_tI_KETgAR_UiHRo9owC4RBoB--vTegBA/exec';
 
+   function sendNewMemberToGoogleSheets(memberObj) {
+     fetch(GOOGLE_SHEETS_MEMBER_URL, {
+       method: 'POST',
+       mode: 'no-cors',
+       headers: { 'Content-Type': 'application/json' },
+       body: JSON.stringify({
+         memberId: memberObj.memberId || 'MBR-NEW',
+         name: memberObj.name,
+         phone: memberObj.phone,
+         email: memberObj.email,
+         branch: memberObj.branch || 'Cibubur Pilates',
+         notes: 'Registrasi Member via Website'
+       })
+     }).catch(err => console.warn('Gagal kirim ke Google Sheets:', err));
+   }
     function verifyGmailOtpAndCompleteRegistration(e) {
       e.preventDefault();
       if (!pendingRegistrationData) return;
@@ -3568,6 +3584,7 @@
       document.getElementById('registerFormStep1').reset();
 
       saveStateToStorage();
+      sendNewMemberToGoogleSheets(newAccount);
       updateAdminModeUI();
       renderAll();
       closeModal('authModal');
