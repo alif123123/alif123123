@@ -2454,7 +2454,7 @@
       <div class="modal-header">
         <h3 id="authModalTitle">🔑 Login & Registrasi Akun Studio</h3>
         <button class="close-btn" onclick="closeModal('authModal')">✕</button>
-      </div>
+      </div> <!-- penutup #activeUserAccountBox -->
 
       <div id="activeUserAccountBox" style="display:none; background:var(--surface-soft); border:1.5px solid var(--pulse-gold); border-radius:14px; padding:14px 16px; margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -2472,7 +2472,13 @@
         <button type="button" id="tabBtnLoginAdmin" class="modal-tab-btn" onclick="switchAuthTab('admin')">🛡️ Login Admin</button>
         <button type="button" id="tabBtnRegisterClient" class="modal-tab-btn" onclick="switchAuthTab('register')">✨ Registrasi (OTP Gmail)</button>
       </div>
-
+ <div id="adminMemberPanel" style="display:none; margin-top:16px; border-top:1px solid #e5e7eb; padding-top:14px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+      <strong>Daftar Member Terdaftar</strong>
+      <button type="button" onclick="loadAdminMembers()">Refresh Data</button>
+    </div>
+    <div id="adminMemberList" style="max-height:260px; overflow:auto; font-size:13px;">Memuat...</div>
+  </div>
       <!-- PANEL 1: LOGIN CLIENT -->
       <div id="authPanelClient">
         <form onsubmit="handleClientLogin(event)">
