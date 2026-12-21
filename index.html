@@ -3528,7 +3528,6 @@
         phone: state.settings.waCibubur
       };
       state.isAdmin = true;
-	  sessionStorage.setItem('pulse_admin_token', pin);
       saveStateToStorage();
       updateAdminModeUI();
       renderAll();
@@ -3687,7 +3686,6 @@
     function logoutCurrentUser() {
       state.currentUser = null;
       state.isAdmin = false;
-	  sessionStorage.removeItem('pulse_admin_token');
       saveStateToStorage();
       updateAdminModeUI();
       renderAll();
@@ -6047,93 +6045,41 @@
       showToast('✅ Profil & pilihan sesi tersimpan.');
     }
 
-   async function loadAdminClients() {
-  const sec = document.getElementById('adminOnlyClientSection');
-  const wrap = document.getElementById('adminClientTableWrap');
-  if (!sec || !wrap) return;
-
-  if (!state.isAdmin || state.currentUser?.role !== 'admin') {
-    sec.style.display = 'none';
-    wrap.innerHTML = '';
-    return;
-  }
-
-  sec.style.display = 'block';
-  wrap.textContent = 'Memuat data client...';
-
-  try {
-    const adminToken = sessionStorage.getItem('pulse_admin_token') || state.settings.adminPin || '';
-    const res = await fetch(`${GOOGLE_SHEETS_MEMBER_URL}?action=members&token=${encodeURIComponent(adminToken)}`);
-    const data = await res.json();
-
-    if (!data.ok) {
-      wrap.textContent = 'Gagal memuat: ' + (data.error || 'Unauthorized');
-      return;
-    }
-
-    const members = Array.isArray(data.members) ? data.members : [];
-    if (!members.length) {
-      wrap.textContent = 'Belum ada data client.';
-      return;
-    }
-
-    wrap.innerHTML = members.map(m => `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:6px;">
-        <div>
-          <strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.sessionType || 'Kelas')})<br/>
-          <small>${escapeHtml(m.email)} • ${escapeHtml(m.phone)} • ${escapeHtml(m.branch)}</small>
-        </div>
-        <button type="button" class="btn btn-sm btn-danger" onclick="deleteClientRecord('${encodeURIComponent(m.email || '')}','${encodeURIComponent(m.memberId || '')}')">Hapus</button>
-      </div>
-    `).join('');
-  } catch (err) {
-    wrap.textContent = 'Gagal memuat data client.';
-  }
-}
-
-async function deleteClientRecord(encodedEmail, encodedId) {
-  if (!state.isAdmin || state.currentUser?.role !== 'admin') {
-    showToast('🔒 Akses ditolak. Hanya Admin yang bisa menghapus member.');
-    return;
-  }
-
-  const email = decodeURIComponent(encodedEmail || '').trim().toLowerCase();
-  const memberId = decodeURIComponent(encodedId || '').trim();
-  if (!confirm(`Hapus permanen client ${email || memberId} dari website & Google Sheets?`)) return;
-
-  try {
-    const adminToken = sessionStorage.getItem('pulse_admin_token') || state.settings.adminPin || '';
-    const res = await fetch(GOOGLE_SHEETS_MEMBER_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'delete',
-        token: adminToken,
-        email,
-        memberId
-      })
-    });
-    const data = await res.json();
-
-    if (!data.ok || !data.deleted) {
-      showToast('❌ Gagal hapus di Spreadsheet: ' + (data.error || 'Data tidak ditemukan'));
-      return;
-    }
-
-    state.registeredClients = (state.registeredClients || []).filter(c => {
-      const sameEmail = email && String(c.email || '').toLowerCase() === email;
-      const sameId = memberId && String(c.memberId || '') === memberId;
-      return !(sameEmail || sameId);
-    });
-    saveStateToStorage();
-
-    if (typeof renderMembersDirectoryTable === 'function') renderMembersDirectoryTable();
-    await loadAdminClients();
-    showToast(`✅ Member terhapus (${data.deletedCount || 1} baris di Spreadsheet).`);
-  } catch (err) {
-    showToast('❌ Gagal menghapus data client: ' + err.message);
-  }
-}
+    async function loadAdminClients() {
+      const sec = document.getElementById('adminOnlyClientSection');
+      const wrap = document.getElementById('adminClientTableWrap');
+      if (!sec || !wrap) return;
+      if (!state.isAdmin) {
+        sec.style.display = 'none';
+        wrap.innerHTML = '';
+        return;
+      }
+      sec.style.display = 'block';
+      wrap.textContent = 'Memuat data client...';
+      try {
+        const token = encodeURIComponent(state.settings.adminPin || '');
+        const res = await fetch(`${GOOGLE_SHEETS_MEMBER_URL}?action=members&token=${token}`);
+        const data = await res.json();
+        if (!data.ok) {
+          wrap.textContent = 'Gagal memuat: ' + (data.error || 'Unauthorized');
+          return;
+        }
+        const members = Array.isArray(data.members) ? data.members : [];
+        if (!members.length) {
+          wrap.textContent = 'Belum ada data client.';
+          return;
+        }
+        wrap.innerHTML = members.map(m => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:6px;">
+            <div>
+              <strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.sessionType || 'Kelas')})<br/>
+              <small>${escapeHtml(m.email)} • ${escapeHtml(m.phone)} • ${escapeHtml(m.branch)}</small>
+            </div>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteClientRecord('${encodeURIComponent(m.email || '')}','${encodeURIComponent(m.memberId || '')}')">Hapus</button>
+          </div>
+        `).join('');
+      } catch (err) {
+        wrap.textContent = 'Gagal memuat data client.';
       }
     }
 
