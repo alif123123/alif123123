@@ -2454,7 +2454,7 @@
       <div class="modal-header">
         <h3 id="authModalTitle">🔑 Login & Registrasi Akun Studio</h3>
         <button class="close-btn" onclick="closeModal('authModal')">✕</button>
-      </div> <!-- penutup #activeUserAccountBox -->
+      </div>
 
       <div id="activeUserAccountBox" style="display:none; background:var(--surface-soft); border:1.5px solid var(--pulse-gold); border-radius:14px; padding:14px 16px; margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -2472,13 +2472,43 @@
         <button type="button" id="tabBtnLoginAdmin" class="modal-tab-btn" onclick="switchAuthTab('admin')">🛡️ Login Admin</button>
         <button type="button" id="tabBtnRegisterClient" class="modal-tab-btn" onclick="switchAuthTab('register')">✨ Registrasi (OTP Gmail)</button>
       </div>
- <div id="adminMemberPanel" style="display:none; margin-top:16px; border-top:1px solid #e5e7eb; padding-top:14px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-      <strong>Daftar Member Terdaftar</strong>
-      <button type="button" onclick="loadAdminMembers()">Refresh Data</button>
-    </div>
-    <div id="adminMemberList" style="max-height:260px; overflow:auto; font-size:13px;">Memuat...</div>
-  </div>
+
+      <!-- FORM PROFIL & PILIHAN SESI SETELAH LOGIN / OTP -->
+      <form id="clientProfileForm" onsubmit="saveClientProfile(event)" style="display:none; margin-top:14px; background:var(--surface-soft); border:1.5px solid var(--pulse-gold); border-radius:14px; padding:14px;">
+        <div style="font-weight:800; font-size:0.95rem; margin-bottom:10px; color:var(--sage-dark);">✨ Lengkapi Profil & Pilihan Sesi</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" id="clientName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>No. Telepon / WA *</label>
+            <input type="tel" id="clientPhone" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Gmail *</label>
+          <input type="email" id="clientEmail" class="form-control" required readonly />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Pilihan Sesi *</label>
+            <select id="clientSessionType" class="form-control">
+              <option value="Kelas">Kelas</option>
+              <option value="Pilates Private">Pilates Private</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cabang Studio *</label>
+            <select id="clientBranch" class="form-control">
+              <option value="Cibubur Pilates">Cibubur Pilates</option>
+              <option value="Pulse Pilates Jakarta">Pulse Pilates Jakarta</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center; padding:10px;">💾 Simpan Profil & Sesi</button>
+      </form>
+
       <!-- PANEL 1: LOGIN CLIENT -->
       <div id="authPanelClient">
         <form onsubmit="handleClientLogin(event)">
@@ -2550,8 +2580,8 @@
             </div>
             <div>Kode OTP 6-digit telah dikirimkan ke <strong id="otpTargetGmailDisplay"></strong>.</div>
             <div style="margin-top:6px; padding:6px 10px; background:#FFFFFF; border-radius:8px; border:1px dashed #4285F4;">
-              Kode OTP Anda: <strong id="otpSimulatedCodeDisplay" style="font-size:1rem; letter-spacing:0.15em; color:#0B57D0;">------</strong>
-              <span style="font-size:0.72rem; color:var(--muted);"> (atau buka draft/inbox Gmail Anda)</span>
+              Status: <strong id="otpSimulatedCodeDisplay" style="font-size:0.9rem; letter-spacing:0.08em; color:#0B57D0;">TERKIRIM</strong>
+              <span style="font-size:0.72rem; color:var(--muted);"> (periksa Inbox / Spam Gmail Anda)</span>
             </div>
           </div>
 
@@ -2569,6 +2599,14 @@
           </form>
         </div>
       </div>
+<!-- PANEL ADMIN SAJA: LIHAT & HAPUS DATA CLIENT -->
+      <section id="adminOnlyClientSection" style="display:none; margin-top:16px; border-top:1px solid #e5e7eb; padding-top:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <strong>Data Client Terdaftar (Admin Only)</strong>
+          <button type="button" class="btn btn-sm" onclick="loadAdminClients()">Refresh</button>
+        </div>
+        <div id="adminClientTableWrap" style="max-height:220px; overflow:auto; font-size:13px;">Belum dimuat.</div>
+      </section>
     </div>
   </div>
 
@@ -3458,15 +3496,18 @@
 
       state.currentUser = {
         role: 'client',
+        memberId: found.memberId || found.id,
         name: found.name,
         email: found.email,
-        phone: found.phone
+        phone: found.phone,
+        sessionType: found.sessionType || 'Kelas',
+        branch: found.branch || 'Cibubur Pilates'
       };
       state.isAdmin = false;
       saveStateToStorage();
       updateAdminModeUI();
       renderAll();
-      closeModal('authModal');
+      openClientProfileForm(found);
       showToast(`🧘‍♀️ Selamat datang kembali, ${found.name}!`);
     }
 
@@ -3496,7 +3537,7 @@
       showToast('🔓 Login Admin berhasil! Seluruh akses kelola jadwal, harga & upload aktif.');
     }
 
-    function requestGmailOtpForRegistration(e) {
+    async function requestGmailOtpForRegistration(e) {
       e.preventDefault();
       const name = document.getElementById('regFullName').value.trim();
       const phone = document.getElementById('regPhone').value.trim();
@@ -3515,86 +3556,131 @@
         return;
       }
 
-      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
-      pendingRegistrationData = { name, phone, email, password, otpCode };
+      try {
+        const res = await fetch(GOOGLE_SHEETS_MEMBER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'send_otp', email })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showToast('❌ ' + (data.error || 'Gagal mengirim OTP ke Gmail.'));
+          return;
+        }
 
-      document.getElementById('otpTargetGmailDisplay').textContent = email;
-      document.getElementById('otpSimulatedCodeDisplay').textContent = otpCode;
-      document.getElementById('registerOtpVerifyBox').style.display = 'block';
-      document.getElementById('regOtpInput').value = '';
-
-      const subject = encodeURIComponent(`Kode OTP Verifikasi Akun — ${state.settings.studioName}`);
-      const body = encodeURIComponent(`Halo ${name},\n\nKode OTP verifikasi registrasi akun Anda di ${state.settings.studioName} adalah: ${otpCode}\n\nMasukkan kode ini pada halaman registrasi website untuk mengaktifkan akun Anda.`);
-      const gmailLinkEl = document.querySelector('#registerOtpVerifyBox a');
-      if (gmailLinkEl) {
-        gmailLinkEl.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject}&body=${body}`;
+        pendingRegistrationData = { name, phone, email, password, otpVerified: false };
+        document.getElementById('otpTargetGmailDisplay').textContent = email;
+        const simEl = document.getElementById('otpSimulatedCodeDisplay');
+        if (simEl) simEl.textContent = 'CEK GMAIL';
+        document.getElementById('registerOtpVerifyBox').style.display = 'block';
+        document.getElementById('regOtpInput').value = '';
+        showToast(`📩 Kode OTP asli sudah dikirim ke ${email}! Cek Inbox/Spam.`);
+      } catch (err) {
+        showToast('❌ Gagal menghubungi server OTP: ' + err.message);
       }
-
-      showToast(`📨 Kode OTP ${otpCode} dikirim ke ${email}!`);
     }
 
-    function resendGmailOtp() {
-      if (!pendingRegistrationData) return;
-      const newOtp = String(Math.floor(100000 + Math.random() * 900000));
-      pendingRegistrationData.otpCode = newOtp;
-      document.getElementById('otpSimulatedCodeDisplay').textContent = newOtp;
-      showToast(`🔄 Kode OTP baru (${newOtp}) telah dikirim ke ${pendingRegistrationData.email}`);
+    async function resendGmailOtp() {
+      if (!pendingRegistrationData?.email) return;
+      try {
+        const res = await fetch(GOOGLE_SHEETS_MEMBER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'send_otp', email: pendingRegistrationData.email })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showToast('❌ ' + (data.error || 'Gagal mengirim ulang OTP.'));
+          return;
+        }
+        showToast(`📩 Kode OTP baru telah dikirim ke ${pendingRegistrationData.email}`);
+      } catch (err) {
+        showToast('❌ Gagal kirim ulang OTP: ' + err.message);
+      }
     }
+
     const GOOGLE_SHEETS_MEMBER_URL = 'https://script.google.com/macros/s/AKfycbzq0lPD2qTgRGYqT5XkR1Ix1VDoim6NZIVVv_tI_KETgAR_UiHRo9owC4RBoB--vTegBA/exec';
 
-   function sendNewMemberToGoogleSheets(memberObj) {
-     fetch(GOOGLE_SHEETS_MEMBER_URL, {
-       method: 'POST',
-       mode: 'no-cors',
-       headers: { 'Content-Type': 'application/json' },
-       body: JSON.stringify({
-         memberId: memberObj.memberId || 'MBR-NEW',
-         name: memberObj.name,
-         phone: memberObj.phone,
-         email: memberObj.email,
-         branch: memberObj.branch || 'Cibubur Pilates',
-         notes: 'Registrasi Member via Website'
-       })
-     }).catch(err => console.warn('Gagal kirim ke Google Sheets:', err));
-   }
-    function verifyGmailOtpAndCompleteRegistration(e) {
-      e.preventDefault();
-      if (!pendingRegistrationData) return;
-      const entered = document.getElementById('regOtpInput').value.trim();
+    function sendNewMemberToGoogleSheets(memberObj) {
+      fetch(GOOGLE_SHEETS_MEMBER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'save_profile',
+          memberId: memberObj.memberId || 'MBR-NEW',
+          name: memberObj.name,
+          phone: memberObj.phone,
+          email: memberObj.email,
+          sessionType: memberObj.sessionType || 'Kelas',
+          branch: memberObj.branch || 'Cibubur Pilates',
+          notes: 'Registrasi Member via Website'
+        })
+      }).catch(err => console.warn('Gagal kirim ke Google Sheets:', err));
+    }
 
-      if (entered !== pendingRegistrationData.otpCode) {
-        showToast('❌ Kode OTP tidak sesuai. Periksa kembali 6-digit kode OTP Gmail Anda.');
+    async function verifyGmailOtpAndCompleteRegistration(e) {
+      e.preventDefault();
+      if (!pendingRegistrationData?.email) return;
+      const entered = document.getElementById('regOtpInput').value.trim();
+      if (!entered) {
+        showToast('⚠️ Masukkan 6 digit kode OTP dari Gmail.');
         return;
       }
 
-      const newAccount = {
-        id: `cli_${Date.now()}`,
-        name: pendingRegistrationData.name,
-        phone: pendingRegistrationData.phone,
-        email: pendingRegistrationData.email,
-        password: pendingRegistrationData.password,
-        verifiedAt: new Date().toISOString()
-      };
+      try {
+        const res = await fetch(GOOGLE_SHEETS_MEMBER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'verify_otp',
+            email: pendingRegistrationData.email,
+            otp: entered
+          })
+        });
+        const data = await res.json();
+        if (!data.ok || !data.verified) {
+          showToast('❌ ' + (data.error || 'Kode OTP tidak sesuai atau kedaluwarsa.'));
+          return;
+        }
 
-      state.registeredClients.push(newAccount);
-      state.currentUser = {
-        role: 'client',
-        name: newAccount.name,
-        email: newAccount.email,
-        phone: newAccount.phone
-      };
-      state.isAdmin = false;
-      pendingRegistrationData = null;
+        const memberId = `MBR-${Date.now()}`;
+        const newAccount = {
+          id: `cli_${Date.now()}`,
+          memberId,
+          name: pendingRegistrationData.name,
+          phone: pendingRegistrationData.phone,
+          email: pendingRegistrationData.email,
+          password: pendingRegistrationData.password,
+          sessionType: 'Kelas',
+          branch: 'Cibubur Pilates',
+          verifiedAt: new Date().toISOString()
+        };
 
-      document.getElementById('registerOtpVerifyBox').style.display = 'none';
-      document.getElementById('registerFormStep1').reset();
+        state.registeredClients.push(newAccount);
+        state.currentUser = {
+          role: 'client',
+          memberId,
+          name: newAccount.name,
+          email: newAccount.email,
+          phone: newAccount.phone,
+          sessionType: newAccount.sessionType,
+          branch: newAccount.branch
+        };
+        state.isAdmin = false;
+        pendingRegistrationData = null;
 
-      saveStateToStorage();
-      sendNewMemberToGoogleSheets(newAccount);
-      updateAdminModeUI();
-      renderAll();
-      closeModal('authModal');
-      showToast(`✅ Akun ${newAccount.name} terverifikasi & otomatis masuk!`);
+        document.getElementById('registerOtpVerifyBox').style.display = 'none';
+        document.getElementById('registerFormStep1').reset();
+
+        saveStateToStorage();
+        sendNewMemberToGoogleSheets(newAccount);
+        openClientProfileForm(newAccount);
+        updateAdminModeUI();
+        renderAll();
+        showToast('✅ OTP terverifikasi! Lengkapi profil & pilih sesi.');
+      } catch (err) {
+        showToast('❌ Gagal memverifikasi OTP: ' + err.message);
+      }
     }
 
     function logoutCurrentUser() {
@@ -3636,6 +3722,15 @@
       document.querySelectorAll('.admin-only').forEach(el => {
         el.classList.toggle('hidden-visitor', !state.isAdmin);
       });
+
+      const adminSec = document.getElementById('adminOnlyClientSection');
+      const adminWrap = document.getElementById('adminClientTableWrap');
+      if (state.isAdmin) {
+        if (typeof loadAdminClients === 'function') loadAdminClients();
+      } else {
+        if (adminSec) adminSec.style.display = 'none';
+        if (adminWrap) adminWrap.innerHTML = '';
+      }
     }
 
     // ==================== RENDER CALENDAR & AGENDA ====================
@@ -5867,12 +5962,12 @@
      tbody.innerHTML = members.map((m, idx) => `
        <tr>
          <td style="text-align:center; font-weight:700;">${idx + 1}</td>
-         <td><span class="month-badge">${m.memberId || ('MBR-' + String(idx + 1).padStart(3, '0'))}</span></td>
-         <td><strong>${m.name}</strong></td>
-         <td><a href="https://wa.me/${normalizePhoneWA(m.phone)}" target="_blank" rel="noopener" style="color:var(--sage-dark); font-weight:700;">${m.phone}</a></td>
-         <td>${m.email}</td>
-         <td>${m.branch || 'Cibubur Pilates'}</td>
-         <td style="font-size:0.76rem; color:var(--muted);">${m.verifiedAt || '-'}</td>
+         <td><span class="month-badge">${escapeHtml(m.memberId || ('MBR-' + String(idx + 1).padStart(3, '0')))}</span></td>
+         <td><strong>${escapeHtml(m.name)}</strong></td>
+         <td><a href="https://wa.me/${normalizePhoneWA(m.phone)}" target="_blank" rel="noopener" style="color:var(--sage-dark); font-weight:700;">${escapeHtml(m.phone)}</a></td>
+         <td>${escapeHtml(m.email)}</td>
+         <td>${escapeHtml(m.branch || 'Cibubur Pilates')}</td>
+         <td style="font-size:0.76rem; color:var(--muted);">${escapeHtml(m.verifiedAt || '-')}</td>
        </tr>
      `).join('');
    }
@@ -5901,6 +5996,112 @@
      URL.revokeObjectURL(url);
      showToast('⬇️ File Excel (.CSV) Database Member berhasil diunduh.');
    };
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openClientProfileForm(user) {
+      const form = document.getElementById('clientProfileForm');
+      if (!form || !user) return;
+      document.getElementById('clientName').value = user.name || '';
+      document.getElementById('clientPhone').value = user.phone || '';
+      document.getElementById('clientEmail').value = user.email || '';
+      if (user.sessionType) document.getElementById('clientSessionType').value = user.sessionType;
+      if (user.branch) document.getElementById('clientBranch').value = user.branch;
+      form.style.display = 'block';
+      openModal('authModal');
+    }
+
+    async function saveClientProfile(e) {
+      e.preventDefault();
+      const payload = {
+        action: 'save_profile',
+        memberId: state.currentUser?.memberId || `MBR-${Date.now()}`,
+        name: document.getElementById('clientName').value.trim(),
+        phone: document.getElementById('clientPhone').value.trim(),
+        email: document.getElementById('clientEmail').value.trim().toLowerCase(),
+        sessionType: document.getElementById('clientSessionType').value,
+        branch: document.getElementById('clientBranch').value
+      };
+      try {
+        await fetch(GOOGLE_SHEETS_MEMBER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn('Gagal simpan profil ke Sheets:', err);
+      }
+      if (state.currentUser) state.currentUser = { ...state.currentUser, ...payload };
+      const idx = state.registeredClients.findIndex(c => c.email.toLowerCase() === payload.email);
+      if (idx !== -1) state.registeredClients[idx] = { ...state.registeredClients[idx], ...payload };
+      saveStateToStorage();
+      updateAdminModeUI();
+      showToast('✅ Profil & pilihan sesi tersimpan.');
+    }
+
+    async function loadAdminClients() {
+      const sec = document.getElementById('adminOnlyClientSection');
+      const wrap = document.getElementById('adminClientTableWrap');
+      if (!sec || !wrap) return;
+      if (!state.isAdmin) {
+        sec.style.display = 'none';
+        wrap.innerHTML = '';
+        return;
+      }
+      sec.style.display = 'block';
+      wrap.textContent = 'Memuat data client...';
+      try {
+        const token = encodeURIComponent(state.settings.adminPin || '');
+        const res = await fetch(`${GOOGLE_SHEETS_MEMBER_URL}?action=members&token=${token}`);
+        const data = await res.json();
+        if (!data.ok) {
+          wrap.textContent = 'Gagal memuat: ' + (data.error || 'Unauthorized');
+          return;
+        }
+        const members = Array.isArray(data.members) ? data.members : [];
+        if (!members.length) {
+          wrap.textContent = 'Belum ada data client.';
+          return;
+        }
+        wrap.innerHTML = members.map(m => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:6px;">
+            <div>
+              <strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.sessionType || 'Kelas')})<br/>
+              <small>${escapeHtml(m.email)} • ${escapeHtml(m.phone)} • ${escapeHtml(m.branch)}</small>
+            </div>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteClientRecord('${encodeURIComponent(m.email || '')}','${encodeURIComponent(m.memberId || '')}')">Hapus</button>
+          </div>
+        `).join('');
+      } catch (err) {
+        wrap.textContent = 'Gagal memuat data client.';
+      }
+    }
+
+    async function deleteClientRecord(encodedEmail, encodedId) {
+      if (!state.isAdmin) return;
+      const email = decodeURIComponent(encodedEmail || '');
+      const memberId = decodeURIComponent(encodedId || '');
+      if (!confirm(`Hapus client ${email || memberId}?`)) return;
+      try {
+        await fetch(GOOGLE_SHEETS_MEMBER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', token: state.settings.adminPin, email, memberId })
+        });
+        loadAdminClients();
+      } catch (err) {
+        showToast('❌ Gagal menghapus data client.');
+      }
+    }
+
+    function loadAdminMembers() { return loadAdminClients(); }
+
     window.onload = initApp;
   </script>
 </body>
