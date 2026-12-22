@@ -1498,16 +1498,33 @@
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.btn-admin-access:hover {
-  background: #23372a;
-  transform: translateY(-1px);
-}
-	  	.topbar-row-1 {
+.topbar-row-1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+  width: 100%;
+}
+
+.topbar-left-group {
+  margin-right: auto;
+  justify-content: flex-start;
+}
+
+.studio-auth-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Sembunyikan tombol Edit di samping judul, Admin (admin), dan Mode Admin */
+.brand-title-line .btn.admin-only,
+#authHeaderBtn,
+#modeToggleBtn {
+  display: none !important;
 }
   </style>
 </head>
