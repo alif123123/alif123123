@@ -2805,6 +2805,386 @@ header.topbar .topbar-bottom-bar:not(:has(.topbar-actions .admin-only:not(.hidde
     flex-wrap: wrap !important;
   }
 }
+
+
+/* === FINAL HEADER v7: TITLE ABOVE LOGIN, YELLOW LOGIN BESIDE LOGOS === */
+header.topbar .topbar-left-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 20px !important;
+  min-width: 0 !important;
+}
+
+header.topbar .topbar-brand-auth-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .brand-logo-auth-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+header.topbar .brand-logo-auth-row .studio-auth-actions {
+  display: flex !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+header.topbar .brand-logo-auth-row .btn-client-access {
+  width: auto !important;
+  padding: 7px 15px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-text-above-login {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding-top: 2px !important;
+  min-width: 0 !important;
+}
+
+
+/* === FINAL CLEAN HEADER v8 (NO DUPLICATES, NO OVERLAP) === */
+header.topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 90 !important;
+  width: 100% !important;
+  background: rgba(251, 249, 244, 0.96) !important;
+  backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35) !important;
+}
+
+header.topbar .topbar-inner {
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  padding: 12px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+header.topbar .topbar-row-1 {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+header.topbar .topbar-left-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 22px !important;
+  min-width: 0 !important;
+}
+
+header.topbar .topbar-brand-auth-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .brand-logo-auth-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+header.topbar .dual-logos-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+header.topbar .studio-auth-actions {
+  display: flex !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+header.topbar .btn-client-access {
+  padding: 7px 15px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-nav-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+header.topbar .brand-text-block {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+}
+
+header.topbar .brand-title-line h1 {
+  font-size: 1.65rem !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-subtitle {
+  font-size: 0.8rem !important;
+  color: var(--muted) !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .topbar-right-stack {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .studio-header-right {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .branch-maps-pills {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+
+header.topbar .branch-pill {
+  padding: 5px 12px !important;
+  font-size: 0.76rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .yt-preview-box {
+  width: 152px !important;
+  border-radius: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .yt-preview-box img {
+  height: 74px !important;
+}
+
+header.topbar .topbar-right-admin-wrap {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .topbar-bottom-bar.hidden-visitor {
+  display: none !important;
+}
+
+@media (max-width: 1180px) {
+  header.topbar .topbar-row-1 {
+    grid-template-columns: 1fr !important;
+  }
+  header.topbar .topbar-right-stack {
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+}
+
+
+/* === FINAL HEADER v9: LOGIN / DAFTAR UNDER MENU STUDIO === */
+header.topbar .topbar-brand-auth-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+
+header.topbar .brand-login-below-menu {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 0 !important;
+}
+
+header.topbar .brand-login-below-menu .studio-auth-actions {
+  display: flex !important;
+  width: auto !important;
+}
+
+header.topbar .brand-login-below-menu .btn-client-access {
+  padding: 6px 15px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap !important;
+}
+
+
+/* === FINAL HEADER v11: CENTER & ENLARGE PULSE PILATES & CIBUBUR PILATES + REALIGN === */
+header.topbar .topbar-row-1 {
+  display: grid !important;
+  grid-template-columns: auto minmax(260px, 1fr) auto !important;
+  align-items: center !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+header.topbar .brand-text-block {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+header.topbar .brand-title-line {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+
+header.topbar .brand-title-line h1 {
+  font-size: 2.15rem !important;
+  line-height: 1.12 !important;
+  letter-spacing: 0.01em !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-subtitle {
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  color: var(--muted) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 1180px) {
+  header.topbar .topbar-row-1 {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  header.topbar .brand-title-line h1 {
+    font-size: 1.6rem !important;
+    white-space: normal !important;
+  }
+  header.topbar .brand-subtitle {
+    font-size: 0.84rem !important;
+    white-space: normal !important;
+  }
+}
+
+
+/* === FINAL HEADER v12: TRUE CENTER + FULL BRAND NAME === */
+header.topbar .topbar-row-1 {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+header.topbar .topbar-left-group {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  z-index: 2 !important;
+}
+
+header.topbar .topbar-right-stack {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  z-index: 2 !important;
+}
+
+header.topbar .brand-text-block {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: auto !important;
+  max-width: calc(100% - 620px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  pointer-events: auto !important;
+  z-index: 1 !important;
+}
+
+header.topbar .brand-title-line h1 {
+  font-size: 2.05rem !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-subtitle {
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 1280px) {
+  header.topbar .topbar-row-1 {
+    flex-wrap: wrap !important;
+  }
+  header.topbar .brand-text-block {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    top: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    order: 3 !important;
+    margin-top: 6px !important;
+  }
+}
+
+
+/* === FINAL HEADER v13: SLIGHT RIGHT SHIFT FOR VISUAL BALANCE === */
+@media (min-width: 1281px) {
+  header.topbar .brand-text-block {
+    left: calc(50% + 32px) !important;
+  }
+}
+
+
+/* === FINAL HEADER v14: SHIFT LEFT FOR BETTER BALANCE === */
+@media (min-width: 1281px) {
+  header.topbar .brand-text-block {
+    left: calc(50% - 28px) !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -2815,21 +3195,19 @@ header.topbar .topbar-bottom-bar:not(:has(.topbar-actions .admin-only:not(.hidde
       <div class="topbar-row-1">
         <div class="topbar-left-group">
           <div class="topbar-brand-auth-stack">
-            <div class="dual-logos-group" onclick="navigateToPage('calendar')" title="Kembali ke Kalender 1 Tahun" style="cursor:pointer;">
-              <div class="logo-edit-wrapper" onclick="event.stopPropagation(); openLogoEditorModal('pulse')" title="Klik untuk ganti / edit logo Pulse Pilates">
-                <div class="pulse-logo-badge topbar-logo-editable" id="topbarLogoBadgePulse"></div>
-                <button type="button" class="logo-edit-pill-btn" onclick="event.stopPropagation(); openLogoEditorModal('pulse')">✎ Edit</button>
+            <div class="brand-logo-auth-row">
+              <div class="dual-logos-group" onclick="navigateToPage('calendar')" title="Kembali ke Kalender 1 Tahun" style="cursor:pointer;">
+                <div class="logo-edit-wrapper" onclick="event.stopPropagation(); openLogoEditorModal('pulse')" title="Klik untuk ganti / edit logo Pulse Pilates">
+                  <div class="pulse-logo-badge topbar-logo-editable" id="topbarLogoBadgePulse"></div>
+                  <button type="button" class="logo-edit-pill-btn" onclick="event.stopPropagation(); openLogoEditorModal('pulse')">✎ Edit</button>
+                </div>
+                <div class="logo-edit-wrapper" onclick="event.stopPropagation(); openLogoEditorModal('cibubur')" title="Klik untuk ganti / edit logo Cibubur Pilates">
+                  <div class="pulse-logo-badge cibubur-logo-badge topbar-logo-editable" id="topbarLogoBadgeCibubur"></div>
+                  <button type="button" class="logo-edit-pill-btn" onclick="event.stopPropagation(); openLogoEditorModal('cibubur')">✎ Edit</button>
+                </div>
               </div>
-              <div class="logo-edit-wrapper" onclick="event.stopPropagation(); openLogoEditorModal('cibubur')" title="Klik untuk ganti / edit logo Cibubur Pilates">
-                <div class="pulse-logo-badge cibubur-logo-badge topbar-logo-editable" id="topbarLogoBadgeCibubur"></div>
-                <button type="button" class="logo-edit-pill-btn" onclick="event.stopPropagation(); openLogoEditorModal('cibubur')">✎ Edit</button>
-              </div>
-            </div>
 
-            <div class="studio-auth-actions">
-              <button type="button" id="btnHeaderClientAuth" class="btn btn-sm btn-client-access" onclick="openAuthModal('client')">
-                🧘 Login / Daftar Client
-              </button>
+              
             </div>
 
             <div class="brand-nav-row">
@@ -2863,18 +3241,24 @@ header.topbar .topbar-bottom-bar:not(:has(.topbar-actions .admin-only:not(.hidde
                   </button>
                 </div>
               </div>
-              <button class="btn btn-gold" onclick="openBookingModal()">✨ Booking Klien & Invoice</button>
+            </div>
+            <div class="brand-login-below-menu">
+              <div class="studio-auth-actions">
+                <button type="button" id="btnHeaderClientAuth" class="btn btn-sm btn-client-access" onclick="openAuthModal('client')">
+                  🧘 Login / Daftar Client
+                </button>
+              </div>
             </div>
           </div>
 
           <div class="brand-text-block" onclick="navigateToPage('calendar')" style="cursor:pointer;">
             <div class="brand-title-line">
-              <h1 id="studioNameDisplay">Pulse & Cibubur Pilates</h1>
+              <h1 id="studioNameDisplay">Pulse Pilates & Cibubur Pilates</h1>
               <button class="btn btn-sm admin-only" onclick="event.stopPropagation(); openSettingsModal()">✎ Edit</button>
               <button id="authHeaderBtn" class="auth-pill" onclick="event.stopPropagation(); openAuthModal('login')">🔑 Login / Daftar</button>
               <button id="modeToggleBtn" class="mode-pill visitor" onclick="event.stopPropagation(); handleRoleBadgeClick()">🔒 Mode Pengunjung</button>
             </div>
-            <div class="brand-subtitle" id="studioSubtitleDisplay">Realign your Posture • Dynamic Movement — Hari ini: 17 Desember 2026</div>
+            <div class="brand-subtitle" id="studioSubtitleDisplay">Realign your Posture • Dynamic Movement — Hari ini: 22 Desember 2026</div>
           </div>
         </div>
 
@@ -2895,7 +3279,7 @@ header.topbar .topbar-bottom-bar:not(:has(.topbar-actions .admin-only:not(.hidde
         </div>
       </div>
 
-      <div class="topbar-bottom-bar">
+      <div class="topbar-bottom-bar admin-only">
         <div class="topbar-actions">
           <button class="btn admin-only" onclick="openHolidayModal()">🗓️ Hari Libur</button>
           <button class="btn admin-only" onclick="shareDayScheduleWA()">📲 Bagikan WA</button>
@@ -4563,7 +4947,7 @@ header.topbar .topbar-bottom-bar:not(:has(.topbar-actions .admin-only:not(.hidde
       currentUser: null,
       registeredClients: [],
       settings: {
-        studioName: 'Pulse & Cibubur Pilates',
+        studioName: 'Pulse Pilates & Cibubur Pilates',
         studioSubtitle: 'Realign your Posture • Dynamic Movement — Hari ini: 17 Desember 2026',
         waCibubur: '628118281718',
         waJakarta: '628118281718',
@@ -4915,7 +5299,7 @@ header.topbar .topbar-bottom-bar:not(:has(.topbar-actions .admin-only:not(.hidde
 
       state.currentUser = {
         role: 'admin',
-        name: 'Admin Pulse & Cibubur Pilates',
+        name: 'Admin Pulse Pilates & Cibubur Pilates',
         email: email || 'admin@pulsepilates.id',
         phone: state.settings.waCibubur
       };
@@ -5667,6 +6051,13 @@ header.topbar .topbar-bottom-bar:not(:has(.topbar-actions .admin-only:not(.hidde
       }
 
       if (!targetSession.bookedClients) targetSession.bookedClients = [];
+      const alreadyBooked = targetSession.bookedClients.some(
+        c => (c.name || '').trim().toLowerCase() === clientName.toLowerCase() && (c.phone || '').trim() === clientPhone
+      );
+      if (alreadyBooked) {
+        showToast('⚠️ Klien dengan nama & WA ini sudah terdaftar di sesi tersebut.');
+        return;
+      }
       targetSession.bookedClients.push({
         name: clientName,
         phone: clientPhone,
@@ -5835,16 +6226,37 @@ header.topbar .topbar-bottom-bar:not(:has(.topbar-actions .admin-only:not(.hidde
         container.innerHTML = `<p style="text-align:center; color:var(--muted); padding:20px;">Belum ada riwayat invoice tersimpan.</p>`;
         return;
       }
-      container.innerHTML = state.invoices.map(inv => `
-        <div class="session-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <div>
-            <div style="font-size:0.75rem; font-weight:800; color:var(--sage-dark);">${inv.invoiceNumber} • ${formatDateIndo(inv.date)}</div>
-            <div style="font-weight:700; font-size:0.9rem;">${inv.clientName} — Teacher ${inv.teacher}</div>
-            <div style="font-size:0.78rem; color:var(--muted);">${inv.packageName} • <strong>${formatRupiah(inv.total)}</strong></div>
-          </div>
-          <button class="btn btn-sm btn-gold" onclick="viewSpecificInvoice('${inv.invoiceNumber}')">🧾 Buka</button>
+      const totalPaid = state.invoices.filter(i => i.paymentStatus === 'PAID').reduce((s, i) => s + (i.total || 0), 0);
+      const totalUnpaid = state.invoices.filter(i => i.paymentStatus !== 'PAID').reduce((s, i) => s + (i.total || 0), 0);
+
+      const summaryHtml = `
+        <div class="invoice-summary-box" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.8rem; margin-bottom:12px;">
+          <div>✅ Lunas (PAID): <strong style="color:#1F6E38;">${formatRupiah(totalPaid)}</strong></div>
+          <div>⏳ Pending (UNPAID): <strong style="color:#8C5A00;">${formatRupiah(totalUnpaid)}</strong></div>
+          <div>🧾 Total: <strong>${state.invoices.length} invoice</strong></div>
         </div>
-      `).join('');
+      `;
+
+      const rowsHtml = state.invoices.map(inv => {
+        const badge = inv.paymentStatus === 'PAID'
+          ? `<span class="status-badge status-paid">PAID</span>`
+          : `<span class="status-badge status-unpaid">UNPAID</span>`;
+        return `
+          <div class="session-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:0.75rem; font-weight:800; color:var(--sage-dark);">${escapeHtml(inv.invoiceNumber)} • ${formatDateIndo(inv.date)} ${badge}</div>
+              <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(inv.clientName)} — Teacher ${escapeHtml(inv.teacher)} (${escapeHtml(inv.branch)})</div>
+              <div style="font-size:0.78rem; color:var(--muted);">${escapeHtml(inv.packageName)} • <strong>${formatRupiah(inv.total)}</strong> • WA: ${escapeHtml(inv.clientPhone)}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" onclick="viewSpecificInvoice('${escapeHtmlAttr(inv.invoiceNumber)}')">🧾 Buka</button>
+              <button type="button" class="btn btn-sm" onclick="toggleInvoicePaidStatus('${escapeHtmlAttr(inv.invoiceNumber)}'); renderInvoiceHistoryList();">🔄 Status</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = summaryHtml + rowsHtml;
     }
 
     function viewSpecificInvoice(invNumber) {
@@ -6602,7 +7014,11 @@ header.topbar .topbar-bottom-bar:not(:has(.topbar-actions .admin-only:not(.hidde
     }
 
     function applySettingsUI() {
-      document.getElementById('studioNameDisplay').textContent = state.settings.studioName;
+      const rawName = String(state.settings.studioName || '').trim();
+      const displayName = (rawName === 'Pulse & Cibubur Pilates' || !rawName)
+        ? 'Pulse Pilates & Cibubur Pilates'
+        : rawName;
+      document.getElementById('studioNameDisplay').textContent = displayName;
       document.getElementById('studioSubtitleDisplay').textContent = state.settings.studioSubtitle;
       renderStudioLogoBadge();
     }
