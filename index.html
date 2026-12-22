@@ -2651,6 +2651,51 @@ header.topbar .topbar-bottom-bar .topbar-actions:empty {
     flex-wrap: wrap !important;
   }
 }
+
+
+/* === LOGO + TITLE/REALIGN SIDE-BY-SIDE FIX === */
+header.topbar .brand {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  width: auto !important;
+}
+
+header.topbar .topbar-brand-auth-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+
+header.topbar .brand-logo-title-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 16px !important;
+  flex-wrap: nowrap !important;
+}
+
+header.topbar .brand-text-block {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+header.topbar .brand-title-line h1 {
+  font-size: 1.55rem !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-subtitle {
+  font-size: 0.78rem !important;
+  color: var(--muted) !important;
+  white-space: nowrap !important;
+}
 </style>
 </head>
 <body>
@@ -2663,7 +2708,9 @@ header.topbar .topbar-bottom-bar .topbar-actions:empty {
         <div class="topbar-left-group">
           <div class="brand" onclick="navigateToPage('calendar')" title="Kembali ke Kalender 1 Tahun">
             <div class="topbar-brand-auth-stack">
-              <!-- Dual Studio Logos -->
+              <div class="brand-logo-title-row">
+                <!-- Dual Studio Logos -->
+                <!-- Dual Studio Logos -->
               <div class="dual-logos-group">
                 <!-- Logo 1: Pulse Pilates -->
                 <div class="logo-edit-wrapper" onclick="event.stopPropagation(); openLogoEditorModal('pulse')" title="Klik untuk ganti / edit logo Pulse Pilates">
@@ -2676,6 +2723,15 @@ header.topbar .topbar-bottom-bar .topbar-actions:empty {
                   <div class="pulse-logo-badge cibubur-logo-badge topbar-logo-editable" id="topbarLogoBadgeCibubur"></div>
                   <button type="button" class="logo-edit-pill-btn" onclick="event.stopPropagation(); openLogoEditorModal('cibubur')">✎ Edit</button>
                 </div>
+              </div>
+                <div class="brand-text-block" style="grid-column: 2;">
+              <div class="brand-title-line">
+                <h1 id="studioNameDisplay">Pulse & Cibubur Pilates</h1>
+                <button class="btn btn-sm admin-only" onclick="event.stopPropagation(); openSettingsModal()">✎ Edit</button>
+                <button id="authHeaderBtn" class="auth-pill" onclick="event.stopPropagation(); openAuthModal('login')">🔑 Login / Daftar</button>
+                <button id="modeToggleBtn" class="mode-pill visitor" onclick="event.stopPropagation(); handleRoleBadgeClick()">🔒 Mode Pengunjung</button>
+              </div>
+              <div class="brand-subtitle" id="studioSubtitleDisplay">Realign your Posture • Dynamic Movement — Hari ini: 17 Desember 2026</div>
               </div>
 
               <div class="studio-auth-actions" onclick="event.stopPropagation();">
@@ -2746,26 +2802,17 @@ header.topbar .topbar-bottom-bar .topbar-actions:empty {
                 <button class="btn btn-gold" onclick="openBookingModal()">✨ Booking Klien & Invoice</button>
               </div>
             </div>
-
-            <div class="brand-text-block" style="grid-column: 2;">
-              <div class="brand-title-line">
-                <h1 id="studioNameDisplay">Pulse & Cibubur Pilates</h1>
-                <button class="btn btn-sm admin-only" onclick="event.stopPropagation(); openSettingsModal()">✎ Edit</button>
-                <button id="authHeaderBtn" class="auth-pill" onclick="event.stopPropagation(); openAuthModal('login')">🔑 Login / Daftar</button>
-                <button id="modeToggleBtn" class="mode-pill visitor" onclick="event.stopPropagation(); handleRoleBadgeClick()">🔒 Mode Pengunjung</button>
-              </div>
-              <div class="brand-subtitle" id="studioSubtitleDisplay">Realign your Posture • Dynamic Movement — Hari ini: 17 Desember 2026</div>
-            </div>
+          </div>
           </div>
         </div>
 
                 <div class="topbar-right-stack">
           <div class="studio-header-right">
             <div class="branch-maps-pills">
-              <a class="branch-pill" href="https://maps.app.goo.gl/dH3abj9hv4RCa2wS8" target="_blank" rel="noopener">
+              <a class="branch-pill" href="https://maps.app.goo.gl/pe3zYkrqXBTgfjCc6" target="_blank" rel="noopener">
                 📍 Pulse Jakarta
               </a>
-              <a class="branch-pill" href="https://maps.app.goo.gl/pbYP8v32Sc93n3n46" target="_blank" rel="noopener">
+              <a class="branch-pill" href="https://maps.app.goo.gl/9HXBN2mEXHPQ7HNk6" target="_blank" rel="noopener">
                 📍 Cibubur Pilates
               </a>
             </div>
@@ -4320,7 +4367,7 @@ header.topbar .topbar-bottom-bar .topbar-actions:empty {
         address: 'Jl. Lebak Bulus I, Cilandak, Jakarta Selatan, DKI Jakarta',
         hours: 'Senin – Minggu • 07.00 – 20.30 WIB',
         ig: '@pulsepilates_jakarta',
-        mapsUrl: 'https://maps.app.goo.gl/dH3abj9hv4RCa2wS8',
+        mapsUrl: 'https://maps.app.goo.gl/ZmoXDSPjvfjAJtxz6',
         embedUrl: 'https://www.google.com/maps?q=Pulse+Pilates+Lebak+Bulus+Jakarta&output=embed'
       }
     ];
