@@ -2236,6 +2236,421 @@
     flex-wrap: wrap;
   }
 }
+
+
+/* === FINAL ANTI-OVERLAP HEADER FIX (v3) === */
+header.topbar,
+header.topbar .topbar-inner,
+header.topbar .topbar-row-1 {
+  overflow: visible !important;
+}
+
+header.topbar .topbar-inner {
+  max-width: 100% !important;
+  padding: 12px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+header.topbar .topbar-row-1 {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+}
+
+header.topbar .topbar-left-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 18px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin-right: 0 !important;
+}
+
+header.topbar .brand {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 16px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+header.topbar .topbar-brand-auth-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+}
+
+header.topbar .dual-logos-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .pulse-logo-badge {
+  width: 54px !important;
+  height: 54px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .logo-edit-pill-btn {
+  bottom: -4px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  padding: 2px 7px !important;
+  font-size: 0.6rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .topbar-brand-auth-stack .studio-auth-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+header.topbar .topbar-brand-auth-stack .btn-client-access {
+  width: 100% !important;
+  justify-content: center !important;
+  padding: 6px 14px !important;
+  font-size: 0.76rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-nav-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: auto !important;
+}
+
+header.topbar .brand-nav-row .btn-menu-studio,
+header.topbar .brand-nav-row .btn-gold {
+  padding: 8px 14px !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .brand-text-block {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 220px !important;
+  max-width: 440px !important;
+  flex: 1 1 240px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+header.topbar .brand-title-line {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+header.topbar .brand-title-line h1 {
+  font-size: 1.5rem !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-subtitle {
+  font-size: 0.76rem !important;
+  color: var(--muted) !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .topbar-right-stack {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+header.topbar .studio-header-right {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .branch-maps-pills {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .branch-pill {
+  padding: 5px 12px !important;
+  font-size: 0.76rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .yt-preview-box {
+  width: 152px !important;
+  border-radius: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .yt-preview-box img {
+  height: 74px !important;
+}
+
+header.topbar .topbar-right-admin-wrap {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  margin-left: 0 !important;
+}
+
+header.topbar .topbar-right-admin-wrap .btn-admin-access {
+  padding: 8px 14px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 1260px) {
+  header.topbar .topbar-row-1 {
+    flex-wrap: wrap !important;
+  }
+  header.topbar .topbar-right-stack {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    margin-left: 0 !important;
+  }
+}
+
+
+/* === FINAL GRID HEADER FIX (v4 - ZERO OVERLAP) === */
+header.topbar,
+header.topbar .topbar-inner,
+header.topbar .topbar-row-1,
+header.topbar .topbar-left-group,
+header.topbar .brand {
+  overflow: visible !important;
+}
+
+header.topbar .topbar-inner {
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  padding: 12px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+header.topbar .topbar-row-1 {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+header.topbar .topbar-left-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 20px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+header.topbar .brand {
+  display: grid !important;
+  grid-template-columns: auto minmax(200px, 1fr) !important;
+  align-items: center !important;
+  gap: 18px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+header.topbar .topbar-brand-auth-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .dual-logos-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+header.topbar .pulse-logo-badge {
+  width: 54px !important;
+  height: 54px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .logo-edit-pill-btn {
+  bottom: -4px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  padding: 2px 7px !important;
+  font-size: 0.6rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .topbar-brand-auth-stack .studio-auth-actions {
+  display: flex !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+header.topbar .topbar-brand-auth-stack .btn-client-access {
+  width: 100% !important;
+  justify-content: center !important;
+  padding: 6px 14px !important;
+  font-size: 0.76rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-nav-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+header.topbar .brand-nav-row .btn-menu-studio,
+header.topbar .brand-nav-row .btn-gold {
+  padding: 8px 14px !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .brand-text-block {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+header.topbar .brand-title-line h1 {
+  font-size: 1.55rem !important;
+  line-height: 1.15 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+header.topbar .brand-subtitle {
+  font-size: 0.78rem !important;
+  color: var(--muted) !important;
+  white-space: normal !important;
+}
+
+header.topbar .topbar-right-stack {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+  margin-left: 0 !important;
+}
+
+header.topbar .studio-header-right {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .branch-maps-pills {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .branch-pill {
+  padding: 5px 12px !important;
+  font-size: 0.76rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .yt-preview-box {
+  width: 152px !important;
+  border-radius: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .yt-preview-box img {
+  height: 74px !important;
+}
+
+header.topbar .topbar-right-admin-wrap {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+header.topbar .topbar-right-admin-wrap .btn-admin-access {
+  padding: 8px 14px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap !important;
+}
+
+header.topbar .topbar-bottom-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+header.topbar .topbar-bottom-bar .topbar-actions:empty {
+  display: none !important;
+}
+
+@media (max-width: 1180px) {
+  header.topbar .topbar-row-1 {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  header.topbar .topbar-right-stack {
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -2376,8 +2791,9 @@
             </button>
           </div>
         </div>
+      </div>
 
-        <!-- Bottom Row: Menu Studio + Booking Klien + Bagikan WA + Admin Buttons -->
+      <!-- Bottom Row: Menu Studio + Booking Klien + Bagikan WA + Admin Buttons -->
         <div class="topbar-bottom-bar">
           
 
@@ -2392,7 +2808,6 @@
             <button class="btn btn-primary admin-only" onclick="openSessionModal()">+ Tambah Jadwal</button>
           </div>
         </div>
-      </div>
     </div>
   </header>
 
