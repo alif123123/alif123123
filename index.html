@@ -1500,24 +1500,28 @@
 
 .topbar-row-1 {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
   width: 100%;
 }
 
 .topbar-left-group {
-  margin-right: auto;
-  justify-content: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-right: 0;
 }
 
 .studio-auth-actions {
-  margin-left: auto;
+  margin-left: 0;
+  padding-left: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 /* Sembunyikan tombol Edit di samping judul, Admin (admin), dan Mode Admin */
