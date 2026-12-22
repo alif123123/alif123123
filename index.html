@@ -1448,6 +1448,67 @@
         padding: 20px;
       }
     }
+	/* Perapihan Header Atas & Tombol Akses Client vs Admin */
+.studio-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.studio-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.studio-auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.btn-client-access {
+  background: linear-gradient(135deg, #d9b608, #b89604);
+  color: #1c1917;
+  border: 1.5px solid #b89604;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 7px 15px;
+  box-shadow: 0 2px 8px rgba(217, 182, 8, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-client-access:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(217, 182, 8, 0.35);
+}
+
+.btn-admin-access {
+  background: #2f4838;
+  color: #f8fafc;
+  border: 1.5px solid #24382b;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 7px 14px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-admin-access:hover {
+  background: #23372a;
+  transform: translateY(-1px);
+}
+	  	.topbar-row-1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
   </style>
 </head>
 <body>
@@ -1484,7 +1545,14 @@
               <div class="brand-subtitle" id="studioSubtitleDisplay">Realign your Posture • Dynamic Movement — Hari ini: 17 Desember 2026</div>
             </div>
           </div>
-        </div>
+        </div><div class="studio-auth-actions">
+  <button type="button" id="btnHeaderClientAuth" class="btn btn-sm btn-client-access" onclick="openAuthModal('client')">
+    🧘 Login / Daftar Client
+  </button>
+  <button type="button" id="btnHeaderAdminAuth" class="btn btn-sm btn-admin-access" onclick="openAuthModal('admin')">
+    🔐 Login Admin
+  </button>
+</div>
 
         <!-- Bottom Row: Menu Studio + Booking Klien + Bagikan WA + Admin Buttons -->
         <div class="topbar-bottom-bar">
