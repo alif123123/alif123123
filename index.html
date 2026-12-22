@@ -1558,57 +1558,6 @@
       z-index: 92;
     }
 
-    .topbar-center-mark {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 2px;
-      flex: 1 1 190px;
-      min-width: 170px;
-      padding: 4px 12px;
-      user-select: none;
-    }
-
-    .topbar-center-brand {
-      font-family: 'Tenor Sans', Georgia, serif;
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-
-    .topbar-center-x {
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #9E7B1C;
-      line-height: 1;
-      margin: 1px 0;
-    }
-
-    .topbar-right-stack {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-      position: relative;
-      z-index: 93;
-      pointer-events: auto;
-    }
-
-    .branch-admin-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 6px;
-    }
-
     .topbar-left-group {
       display: flex;
       flex-direction: column;
@@ -1639,7 +1588,11 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
       flex-shrink: 0;
+      position: relative;
+      z-index: 93;
+      pointer-events: auto;
     }
 
     .branch-maps-pills {
@@ -1706,11 +1659,200 @@
     }
 
     @media (max-width: 900px) {
-      .topbar-center-mark {
+      .studio-header-right {
         display: none;
       }
-      .yt-preview-box {
-        display: none;
+    }
+
+  
+    /* Clean Left-Aligned Header + Far-Right Login Admin + Maps + YT */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(251, 249, 244, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 4px 24px rgba(19, 19, 18, 0.04);
+      flex-shrink: 0;
+      width: 100%;
+    }
+
+    .topbar-inner {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row-1 {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: nowrap;
+      width: 100%;
+      position: relative;
+      z-index: 92;
+    }
+
+    .topbar-left-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .topbar-brand-auth-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .topbar-brand-auth-stack .studio-auth-actions {
+      margin-left: 0;
+      padding-left: 0;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .topbar-brand-auth-stack .btn-client-access {
+      width: 100%;
+      justify-content: center;
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .brand-text-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 6px;
+      gap: 2px;
+    }
+
+    .topbar-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .topbar-right-stack {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-shrink: 0;
+      margin-left: auto;
+      position: relative;
+      z-index: 93;
+      pointer-events: auto;
+    }
+
+    .topbar-right-admin-wrap {
+      display: flex;
+      align-items: center;
+    }
+
+    .studio-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .branch-maps-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .branch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid #d9b608;
+      background: #faf7ec;
+      color: #1c1917;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .branch-pill:hover {
+      background: #d9b608;
+      transform: translateY(-1px);
+    }
+
+    .yt-preview-box {
+      position: relative;
+      width: 156px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #d9b608;
+      background: #1c1917;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .yt-preview-box img {
+      display: block;
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      opacity: 0.92;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .yt-preview-box:hover img {
+      transform: scale(1.04);
+      opacity: 1;
+    }
+
+    .yt-preview-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #faf7ec;
+      background: #1c1917;
+    }
+
+    @media (max-width: 980px) {
+      .topbar-row-1 {
+        flex-wrap: wrap;
+      }
+      .topbar-right-stack {
+        margin-left: 0;
+        width: 100%;
+        justify-content: space-between;
       }
     }
 
@@ -1748,7 +1890,7 @@
               </div>
             </div>
 
-            <div>
+            <div class="brand-text-block">
               <div class="brand-title-line">
                 <h1 id="studioNameDisplay">Pulse & Cibubur Pilates</h1>
                 <button class="btn btn-sm admin-only" onclick="event.stopPropagation(); openSettingsModal()">✎ Edit</button>
@@ -1760,26 +1902,15 @@
           </div>
         </div>
 
-        <div class="topbar-center-mark" aria-label="Pulse Pilates x Cibubur Pilates">
-          <span class="topbar-center-brand">Pulse Pilates</span>
-          <span class="topbar-center-x">x</span>
-          <span class="topbar-center-brand">Cibubur Pilates</span>
-        </div>
-
-        <div class="topbar-right-stack">
+                <div class="topbar-right-stack">
           <div class="studio-header-right">
-            <div class="branch-admin-stack">
-              <div class="branch-maps-pills">
-                <a class="branch-pill" href="https://maps.app.goo.gl/pe3zYkrqXBTgfjCc6" target="_blank" rel="noopener">
-                  📍 Pulse Jakarta
-                </a>
-                <a class="branch-pill" href="https://maps.app.goo.gl/9HXBN2mEXHPQ7HNk6" target="_blank" rel="noopener">
-                  📍 Cibubur Pilates
-                </a>
-              </div>
-              <button type="button" id="btnHeaderAdminAuth" class="btn btn-sm btn-admin-access" style="justify-content:center;" onclick="openAuthModal('admin')">
-                🔐 Login Admin
-              </button>
+            <div class="branch-maps-pills">
+              <a class="branch-pill" href="https://maps.app.goo.gl/pe3zYkrqXBTgfjCc6" target="_blank" rel="noopener">
+                📍 Pulse Jakarta
+              </a>
+              <a class="branch-pill" href="https://maps.app.goo.gl/9HXBN2mEXHPQ7HNk6" target="_blank" rel="noopener">
+                📍 Cibubur Pilates
+              </a>
             </div>
 
             <div
@@ -1795,6 +1926,12 @@
                 <span>YT</span>
               </div>
             </div>
+          </div>
+
+          <div class="topbar-right-admin-wrap">
+            <button type="button" id="btnHeaderAdminAuth" class="btn btn-sm btn-admin-access" onclick="openAuthModal('admin')">
+              🔐 Login Admin
+            </button>
           </div>
         </div>
 
